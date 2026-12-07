@@ -27,8 +27,6 @@ import { watchState } from '../../services/watchState';
 
 import configRepository from '../../services/config';
 
-import * as workerTimers from 'worker-timers';
-
 const SESSIONS_EVENT_FILTER_ALL = 'All';
 const SESSIONS_EVENT_FILTER_TYPES = ['OnPlayerJoined', 'OnPlayerLeft', 'VideoPlay'];
 const SESSIONS_DATE_RANGE_MAX_DAYS = 7;

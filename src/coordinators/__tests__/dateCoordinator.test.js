@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({
     useAppearanceSettingsStore: vi.fn()
 }));
 
-vi.mock('../../stores', () => ({
+vi.mock('../../stores/settings/appearance', () => ({
     useAppearanceSettingsStore: (...args) => mocks.useAppearanceSettingsStore(...args)
 }));
 

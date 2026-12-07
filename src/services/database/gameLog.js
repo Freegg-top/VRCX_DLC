@@ -112,7 +112,9 @@ const gameLog = {
 
     async addGamelogLocationToDatabase(entry) {
         const rowId = await sqliteService.executeInsert(
+
             `INSERT OR IGNORE INTO gamelog_location (created_at, location, world_id, world_name, time, group_name, account_user_id) VALUES (@created_at, @location, @world_id, @world_name, @time, @group_name, @account_user_id)`,
+
             {
                 '@created_at': entry.created_at,
                 '@location': entry.location,
@@ -135,7 +137,9 @@ const gameLog = {
 
     async addGamelogJoinLeaveToDatabase(entry) {
         const rowId = await sqliteService.executeInsert(
+
             `INSERT OR IGNORE INTO gamelog_join_leave (created_at, type, display_name, location, user_id, time, account_user_id) VALUES (@created_at, @type, @display_name, @location, @user_id, @time, @account_user_id)`,
+
             {
                 '@created_at': entry.created_at,
                 '@type': entry.type,
@@ -159,7 +163,9 @@ const gameLog = {
 
     async addGamelogPortalSpawnToDatabase(entry) {
         const rowId = await sqliteService.executeInsert(
+
             `INSERT OR IGNORE INTO gamelog_portal_spawn (created_at, display_name, location, user_id, instance_id, world_name, account_user_id) VALUES (@created_at, @display_name, @location, @user_id, @instance_id, @world_name, @account_user_id)`,
+
             {
                 '@created_at': entry.created_at,
                 '@display_name': entry.displayName,
@@ -175,7 +181,9 @@ const gameLog = {
 
     async addGamelogVideoPlayToDatabase(entry) {
         const rowId = await sqliteService.executeInsert(
+
             `INSERT OR IGNORE INTO gamelog_video_play (created_at, video_url, video_name, video_id, location, display_name, user_id, account_user_id) VALUES (@created_at, @video_url, @video_name, @video_id, @location, @display_name, @user_id, @account_user_id)`,
+
             {
                 '@created_at': entry.created_at,
                 '@video_url': entry.videoUrl,
@@ -199,7 +207,9 @@ const gameLog = {
 
     async addGamelogResourceLoadToDatabase(entry) {
         const rowId = await sqliteService.executeInsert(
+
             `INSERT OR IGNORE INTO gamelog_resource_load (created_at, resource_url, resource_type, location, account_user_id) VALUES (@created_at, @resource_url, @resource_type, @location, @account_user_id)`,
+
             {
                 '@created_at': entry.created_at,
                 '@resource_url': entry.resourceUrl,
@@ -213,7 +223,9 @@ const gameLog = {
 
     async addGamelogEventToDatabase(entry) {
         const rowId = await sqliteService.executeInsert(
+
             `INSERT OR IGNORE INTO gamelog_event (created_at, data, account_user_id) VALUES (@created_at, @data, @account_user_id)`,
+
             {
                 '@created_at': entry.created_at,
                 '@data': entry.data,
@@ -225,7 +237,9 @@ const gameLog = {
 
     async addGamelogExternalToDatabase(entry) {
         const rowId = await sqliteService.executeInsert(
+
             `INSERT OR IGNORE INTO gamelog_external (created_at, message, display_name, user_id, location, account_user_id) VALUES (@created_at, @message, @display_name, @user_id, @location, @account_user_id)`,
+
             {
                 '@created_at': entry.created_at,
                 '@message': entry.message,
@@ -236,6 +250,7 @@ const gameLog = {
             }
         );
         return rowId ? { ...entry, rowId } : undefined;
+
     },
 
     /**
@@ -268,6 +283,7 @@ const gameLog = {
                 console.error(`[gameLog] account backfill failed for ${tableName}:`, e);
             }
         }
+
     },
 
     async getLastVisit(worldId, currentWorldMatch) {

@@ -123,7 +123,12 @@
       "cancel": "取消",
       "restore_default": "恢復預設",
       "restore_default_confirm": "要將導覽恢復為預設順序嗎？"
-    }
+    },
+    "resources": "資源",
+    "wiki": "Wiki",
+    "get_help": "取得協助",
+    "github": "在 GitHub 上查看 VRCX",
+    "discord": "加入我們的 Discord"
   },
   "dashboard": {
     "default_name": "儀錶板",

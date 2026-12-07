@@ -435,9 +435,7 @@
 </template>
 
 <script setup>
-    import { Copy, Info, Languages, Pencil, Trash2, User } from 'lucide-vue-next';
-    import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-    import IconFrame from '@/components/IconFrame.vue';
+    import { Copy, Info, Languages, Pencil, Trash2 } from 'lucide-vue-next';
     import { computed, ref, watch } from 'vue';
     import { Button } from '@/components/ui/button';
     import { Spinner } from '@/components/ui/spinner';

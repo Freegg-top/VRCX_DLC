@@ -2,6 +2,8 @@ import type {
     CreateInstanceAnnouncementRequest,
     CreateInstanceAnnouncementResponse,
     CreateInstanceRequest,
+    GetInstance,
+    GetInstanceByShortName,
     Instance,
     InstanceCategory,
     InstanceOptions,
@@ -17,10 +19,9 @@ import { request } from '../services/request';
 import { useInstanceStore } from '../stores';
 
 const instanceReq = {
-    getInstance(params: {
-        worldId: string;
-        instanceId: string;
-    }): Promise<{ json: Json<Instance>; ref: Json<Instance>; params: { worldId: string; instanceId: string } }> {
+    getInstance(
+        params: GetInstance['path']
+    ): Promise<{ json: Json<Instance>; ref: Json<Instance>; params: { worldId: string; instanceId: string } }> {
         const instanceStore = useInstanceStore();
         return request(`instances/${params.worldId}:${params.instanceId}`, {
             method: 'GET'
@@ -72,7 +73,7 @@ const instanceReq = {
         });
     },
 
-    getInstanceFromShortName(params: { shortName: string }): Promise<{ json: Json<Instance>; params }> {
+    getInstanceFromShortName(params: GetInstanceByShortName['path']): Promise<{ json: Json<Instance>; params }> {
         const instanceStore = useInstanceStore();
         return request(`instances/s/${params.shortName}`, {
             method: 'GET'
@@ -116,7 +117,7 @@ const instanceReq = {
             });
     },
 
-    getInstanceCount(): Promise<{ json: InstanceCount }> {
+    getInstanceCount(): Promise<{ json: Json<InstanceCount> }> {
         return request('instances/count', {
             method: 'GET'
         }).then((json) => {

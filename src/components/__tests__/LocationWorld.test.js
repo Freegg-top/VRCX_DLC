@@ -31,7 +31,9 @@ vi.mock('vue-i18n', () => ({
 vi.mock('../../stores', () => ({
     useInstanceStore: () => ({
         cachedInstances: mocks.cachedInstances,
-        lastInstanceApplied: mocks.lastInstanceApplied
+        lastInstanceApplied: mocks.lastInstanceApplied,
+        instanceCategories: { value: [] },
+        instanceVibes: { value: [] }
     }),
     useLaunchStore: () => ({
         showLaunchDialog: (...args) => mocks.showLaunchDialog(...args)
@@ -50,13 +52,16 @@ vi.mock('../../shared/constants', async (importOriginal) => ({
         groupPublic: 'dialog.world.instance.group_public',
         group: 'dialog.world.instance.group'
     },
-    regionLocaleKeyMap: {}
+    regionLocaleKeyMap: {},
+    instanceCategoryIcons: {}
 }));
 
 vi.mock('../../shared/utils', async (importOriginal) => ({
     ...(await importOriginal()),
     getGroupName: (...args) => mocks.getGroupName(...args),
-    parseLocation: (...args) => mocks.parseLocation(...args)
+    parseLocation: (...args) => mocks.parseLocation(...args),
+    translateAccessType: (name, t, keyMap) => t(keyMap[name] ?? name),
+    formatDateFilter: (value) => value
 }));
 
 vi.mock('lucide-vue-next', () => ({

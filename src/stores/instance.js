@@ -447,8 +447,8 @@ export const useInstanceStore = defineStore('Instance', () => {
             } else {
                 L = parseLocation(instanceId);
                 if (L.isRealInstance) {
-                    instanceRequest
-                        .getInstance({
+                    queryRequest
+                        .fetch('instance', {
                             worldId: L.worldId,
                             instanceId: L.instanceId
                         })
@@ -539,7 +539,11 @@ export const useInstanceStore = defineStore('Instance', () => {
         const L = parseLocation(location);
         if (L.isRealInstance && L.worldId && L.instanceId) {
             try {
-                const args = await instanceRequest.getInstance({
+                const instance = cachedInstances.get(location);
+                if (instance) {
+                    return instance.displayName;
+                }
+                const args = await queryRequest.fetch('instance', {
                     worldId: L.worldId,
                     instanceId: L.instanceId
                 });
@@ -665,7 +669,7 @@ export const useInstanceStore = defineStore('Instance', () => {
         inflightDialogInstances.add(tag);
         const L = parseLocation(tag);
         try {
-            await instanceRequest.getInstance({ worldId: L.worldId, instanceId: L.instanceId });
+            await queryRequest.fetch('instance', { worldId: L.worldId, instanceId: L.instanceId });
         } catch {
             // ignored
         } finally {
@@ -1077,8 +1081,8 @@ export const useInstanceStore = defineStore('Instance', () => {
         if (!queuedInstances.has(instanceId)) {
             const L = parseLocation(instanceId);
             if (L.isRealInstance) {
-                instanceRequest
-                    .getInstance({
+                queryRequest
+                    .fetch('instance.force', {
                         worldId: L.worldId,
                         instanceId: L.instanceId
                     })
@@ -1171,7 +1175,7 @@ export const useInstanceStore = defineStore('Instance', () => {
             }
         );
         queuedInstances.set(instanceId, ref);
-        // workerTimers.setTimeout(this.instanceQueueTimeout, 3600000);
+        // setTimeout(this.instanceQueueTimeout, 3600000);
     }
 
     function getCurrentInstanceUserList() {

@@ -125,7 +125,12 @@
       "cancel": "Cancel",
       "restore_default": "Restore Default",
       "restore_default_confirm": "Restore navigation to its default order?"
-    }
+    },
+    "resources": "RESOURCES",
+    "wiki": "Wiki",
+    "get_help": "GET HELP",
+    "github": "VRCX on GitHub",
+    "discord": "Join our Discord"
   },
   "dashboard": {
     "default_name": "Dashboard",
@@ -241,7 +246,9 @@
       "past_notifications": "Last 24 hours",
       "no_new_notifications": "No new notifications in the past 24 hours",
       "no_unseen_notifications": "No unread notifications"
-    }
+    },
+    "search_recent": "Recent",
+    "search_clear_history": "Clear history"
   },
   "view": {
     "login": {
@@ -419,7 +426,12 @@
       "mutual_and": " and ",
       "mutual_friendship_end_predicate": " are no longer friends",
       "mutual_friendship_start_predicate": " became friends",
-      "mutual_opt_out_suffix": " turned off mutual friends display"
+      "mutual_opt_out_suffix": " turned off mutual friends display",
+      "date_filter_tooltip": "Filter by date range",
+      "user_filter_placeholder": "Exclude users",
+      "user_filter_selected": "Excluded",
+      "exclude_user": "Hide from feed",
+      "bio_time_inaccurate": "Bio changes are detected when VRCX next refreshes this user, so the time shown may not match when the bio was actually changed."
     },
     "friends_locations": {
       "online": "Online",
@@ -675,6 +687,9 @@
         },
         "twitchdrop": {
           "fulfilled": "Twitch Drop Fulfilled"
+        },
+        "hypetrain": {
+          "reward": "Hype Train Reward"
         }
       }
     },
@@ -1956,9 +1971,13 @@
         "sorting": {
           "alphabetical": "Alphabetical",
           "members": "Members",
-          "in_game": "In-Game Order"
+          "in_game": "In-Game Order",
+          "visibility": "Visibility"
         },
-        "leave_group_tooltip": "Leave Group"
+        "leave_group_tooltip": "Leave Group",
+        "group_by_visibility": "Group by visibility",
+        "reset_order": "Reset Order",
+        "reset_order_confirm": "Save the current sort as your in-game group order? This replaces your existing order."
       },
       "worlds": {
         "header": "Worlds",
@@ -2317,7 +2336,13 @@
       "save": "Save Changes",
       "create": "Create Group",
       "create_success": "Group created",
-      "edit_success": "Group updated"
+      "edit_success": "Group updated",
+      "nameplate": "Nameplate Banner",
+      "nameplate_anchor": "Anchor",
+      "nameplate_anchor_centered": "Centered",
+      "nameplate_anchor_anchored": "Bottom-left anchored",
+      "nameplate_templates": "Templates:",
+      "upload_image": "Upload Image"
     },
     "group_event_edit": {
       "create_header": "Create Group Event",
@@ -2865,7 +2890,6 @@
       "clear_errors": "Clear Errors"
     },
     "gallery_icons": {
-      "header": "Manage Photos, Icons, Emojis and Stickers",
       "recommended_image_size": "Recommended image size",
       "gallery": "Photos",
       "icons": "Icons",
@@ -2884,14 +2908,56 @@
       "emoji_loop_pingpong": "Loop PingPong",
       "flipbook_info": "Select a 1024x1024 PNG spritesheet to use as an animated emoji, available frame grid sizes: 4, 16 or 64 (max FPS 64, max frames 64)",
       "note": "Note",
-      "crop_print_border": "Crop Print Border",
+      "crop_print_border": "Auto Crop Print Border",
       "consume_bundle": "Consume",
       "item": "Item",
       "sticker": "Sticker",
       "drone_skin": "Drone Skin",
       "emoji": "Emoji",
       "redeem": "Redeem",
-      "create_animated_emoji": "Animated Emoji Generator"
+      "create_animated_emoji": "Animated Emoji Generator",
+      "show_vrc_emojis": "Show VRChat emojis",
+      "show_vrc_stickers": "Show VRChat stickers",
+      "upload_drop_hint": "Drop an image here or click to select",
+      "upload_crop": "Crop",
+      "emoji_upload": {
+        "header": "Upload Emoji"
+      },
+      "sticker_upload": {
+        "header": "Upload Sticker"
+      },
+      "print_upload": {
+        "header": "Upload Print"
+      },
+      "emoji_slots": {
+        "header": "Emoji Slots",
+        "save": "Save",
+        "game_running_locked": "Close VRChat to edit emoji slots.",
+        "your_items": "Your emojis",
+        "vrchat_items": "VRChat emojis",
+        "over_limit": "Too many emojis, remove some to save",
+        "saved": "Emoji slots saved",
+        "save_failed": "Failed to save emoji slots",
+        "unknown_item": "Unknown emoji"
+      },
+      "sticker_slots": {
+        "header": "Sticker Slots",
+        "save": "Save",
+        "game_running_locked": "Close VRChat to edit sticker slots.",
+        "your_items": "Your stickers",
+        "vrchat_items": "VRChat stickers",
+        "over_limit": "Too many stickers, remove some to save",
+        "saved": "Sticker slots saved",
+        "save_failed": "Failed to save sticker slots",
+        "unknown_item": "Unknown sticker"
+      },
+      "show_archived": "Archived",
+      "new_item": "New",
+      "emoji_loop_pingpong_tooltip": "Play the animation forwards then backwards, instead of restarting from the first frame",
+      "archive": "Archive",
+      "unarchive": "Unarchive",
+      "archived": "Item archived",
+      "unarchived": "Item unarchived"
     },
     "image_crop": {
       "rotate_left": "Rotate Left",
@@ -2951,7 +3017,15 @@
       "col_match": "Match",
       "col_author": "Author",
       "back_to_results": "Back to {count} results",
-      "result_count": "{count} results"
+      "result_count": "{count} results",
+      "view_detail": "Detail view",
+      "view_grid": "Grid view",
+      "view_table": "Table view",
+      "category_photos": "Photos",
+      "category_prints": "Prints",
+      "category_stickers": "Stickers",
+      "category_emoji": "Emoji",
+      "no_images": "No images found"
     },
     "set_world_tags": {
       "header": "Set World Tags",
@@ -3151,7 +3225,11 @@
       "date_range_limit": "Group audit logs only go back 6 month",
       "date_range_none": "No date range selected",
       "clear_user_filter": "Clear User Filter",
-      "group_history": "Group History"
+      "group_history": "Group History",
+      "moderator": "Moderator",
+      "moderator_filter": "Moderator: {name}",
+      "clear_moderator_filter": "Clear Moderator Filter",
+      "show_moderator_actions": "Show Moderator Actions"
     },
     "group_roles": {
       "header": "Manage Group Roles",
@@ -3864,7 +3942,8 @@
     "blocked": "has blocked you",
     "unblocked": "has unblocked you",
     "muted": "has muted you",
-    "unmuted": "has unmuted you"
+    "unmuted": "has unmuted you",
+    "bio": "updated their bio"
   },
   "status": {
     "title": "VRChat Status"

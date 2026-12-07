@@ -34,9 +34,19 @@ vi.mock('@/components/ui/command', async () => {
     };
 });
 
+vi.mock('reka-ui', async () => {
+    const { ref } = await import('vue');
+    // 上游 12-07 为组件加了 injectListboxRootContext (需在 ListboxRoot 内使用),
+    // 单测中直接提供上下文桩, 不改动组件行为
+    return {
+        injectListboxRootContext: () => ({ highlightedElement: ref(null) })
+    };
+});
+
 vi.mock('../../stores/quickSearch', () => ({
     useQuickSearchStore: () => ({
-        setQuery: (...args) => mocks.setQuery(...args)
+        setQuery: (...args) => mocks.setQuery(...args),
+        historyResults: []
     })
 }));
 

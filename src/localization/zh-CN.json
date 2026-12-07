@@ -124,7 +124,12 @@
       "cancel": "取消",
       "restore_default": "恢复默认",
       "restore_default_confirm": "确定要恢复默认吗？所有的自定义设置都将被删除"
-    }
+    },
+    "resources": "帮助资源",
+    "wiki": "Wiki",
+    "get_help": "请求帮助",
+    "github": "GitHub 仓库",
+    "discord": "加入 Discord"
   },
   "dashboard": {
     "default_name": "仪表板",

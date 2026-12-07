@@ -41,8 +41,6 @@ import { notifyIngestGameLog } from '../services/dlcxIngest';
 import { beginEventFile, noteEventTime } from '../services/database/gameLogAccount';
 import { handleLocalIdentity } from './gameLogIdentityCoordinator';
 
-import * as workerTimers from 'worker-timers';
-
 /**
  * Loads the player list from game log history and syncs it to
  * locationStore, instanceStore, vrStore, and userStore.
@@ -583,7 +581,7 @@ export async function getGameLogTable() {
 async function updateGameLog(dateTill) {
     await gameLogService.setDateTill(dateTill);
     await new Promise((resolve) => {
-        workerTimers.setTimeout(resolve, 10000);
+        setTimeout(resolve, 10000);
     });
     await enqueueGameLogTask(async () => {
         let location = '';

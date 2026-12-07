@@ -1,12 +1,14 @@
 import type {
     AvatarList,
     Balance,
+    GetEconomySubscriptions,
     GetProductPurchaseHistory,
     GetProductPurchases,
     GetStoreShelves,
     ProductListing,
     ProductPurchase,
     ProductPurchaseHistory,
+    PurchaseProductListingRequest,
     SearchAvatars,
     StoreShelf
 } from 'vrchat';
@@ -75,7 +77,9 @@ const marketplaceReq = {
         });
     },
 
-    purchaseListing(params: { listingId: string; totalPrice: number; quantity: number }) {
+    purchaseListing(
+        params: PurchaseProductListingRequest
+    ): Promise<{ json: Json<ProductPurchase>; params: PurchaseProductListingRequest }> {
         return request('economy/purchase/listing', {
             method: 'POST',
             params
@@ -88,7 +92,9 @@ const marketplaceReq = {
         });
     },
 
-    getEconomySubscriptions(params: { subscriberId: string; n?: number; offset?: number }) {
+    getEconomySubscriptions(
+        params: GetEconomySubscriptions['query']
+    ): Promise<{ json: unknown[]; params: GetEconomySubscriptions['query'] }> {
         return request('economy/subscriptions', {
             method: 'GET',
             params

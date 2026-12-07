@@ -1,7 +1,10 @@
 import type {
     BoopRequest,
+    CloseInstance,
     File,
     FileAnalysis,
+    GetFile,
+    GetInfoPush,
     GetStore,
     InfoPush,
     InfoPushContent,
@@ -12,7 +15,7 @@ import type {
     UpdateUserNoteRequest,
     UpdateUserNoteResponse
 } from 'vrchat';
-import type { InfoPushContentQuery, InfoPushQuery, Json } from '../types/vrcx';
+import type { InfoPushContentQuery, Json } from '../types/vrcx';
 import { queryClient, queryKeys } from '../queries';
 import { request } from '../services/request';
 import { useUserStore } from '../stores';
@@ -22,7 +25,7 @@ function getCurrentUserId() {
 }
 
 const miscReq = {
-    getFile(params: { fileId: string }): Promise<{ json: Json<File>; params: { fileId: string } }> {
+    getFile(params: GetFile['path']): Promise<{ json: Json<File>; params: GetFile['path'] }> {
         return request(`file/${params.fileId}`, {
             method: 'GET'
         }).then((json) => {
@@ -78,7 +81,9 @@ const miscReq = {
         });
     },
 
-    closeInstance(params: { location: string; hardClose: boolean }): Promise<{ json: Json<Instance>; params }> {
+    closeInstance(
+        params: { location: string } & Pick<NonNullable<CloseInstance['query']>, 'hardClose'>
+    ): Promise<{ json: Json<Instance>; params }> {
         return request(`instances/${params.location}`, {
             method: 'DELETE',
             params: {
@@ -182,7 +187,7 @@ const miscReq = {
         });
     },
 
-    getInfoPush(params: InfoPushQuery): Promise<{ json: Json<InfoPush[]>; params: InfoPushQuery }> {
+    getInfoPush(params: GetInfoPush['query']): Promise<{ json: Json<InfoPush[]>; params: GetInfoPush['query'] }> {
         const query: Record<string, any> = {};
         if (params.require !== undefined) {
             query.require = params.require;
@@ -229,7 +234,7 @@ const miscReq = {
 
     getWorldCategories(): Promise<{ json: Json<InfoPush[]>; params }> {
         return miscReq.getInfoPush({
-            require: 'world-category',
+            require: ['world-category'],
             include: []
         });
     }

@@ -1,7 +1,7 @@
 import { userRequest } from '../api';
 import { createRateLimiter } from '../shared/utils/throttle';
 import { useAppearanceSettingsStore } from '../stores/settings/appearance';
-import { useFriendStore } from '../stores';
+import { useFriendStore } from '../stores/friend';
 import { useInstanceStore } from '../stores/instance';
 import { useUserStore } from '../stores/user';
 import { syncFriendNetworkForMutualCounts } from './friendNetworkCoordinator';

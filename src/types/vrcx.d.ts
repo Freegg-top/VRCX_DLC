@@ -122,12 +122,6 @@ export interface VrcxFavorite extends Json<Favorite> {
 
 export type InfoPushTags = string | string[];
 
-export interface InfoPushQuery {
-    require?: InfoPushTags;
-    include?: InfoPushTags;
-    discover?: boolean;
-}
-
 export type InfoPushContentQuery = GetInfoPushContent['path'] &
     GetInfoPushContent['query'] & {
         languageCode?: string;

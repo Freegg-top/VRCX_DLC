@@ -30,6 +30,7 @@ import { FEED_GROUP_RETENTION_DAYS } from '../../shared/constants/settings.js';
 const WATCHED_USER_TABLE_SQL =
     "CREATE TABLE IF NOT EXISTS watched_user (user_id TEXT NOT NULL, display_name TEXT, created_at TEXT, owner_user_id TEXT NOT NULL DEFAULT '', PRIMARY KEY (user_id, owner_user_id))";
 
+
 const dbVars = import.meta.hot?.data.dbVars ?? {
     userId: '',
     userPrefix: '',
