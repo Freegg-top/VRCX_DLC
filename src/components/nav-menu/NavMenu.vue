@@ -134,7 +134,6 @@
             :theme-display-name="themeDisplayName"
             :theme-color-display-name="themeColorDisplayName"
             @show-changelog="showChangeLogDialog"
-            @support-link="handleSupportLink"
             @toggle-theme="handleThemeToggle"
             @show-vrcx-update-dialog="showVRCXUpdateDialog"
             @settings-click="handleSettingsClick"
@@ -144,7 +143,9 @@
             @open-custom-nav="handleOpenCustomNavDialog"
             @logout-click="handleLogoutClick"
             @toggle-nav-collapse="toggleNavCollapse"
-            @open-github="openGithub" />
+            @open-github-repo="openGithubRepo"
+            @open-wiki="openWiki"
+            @open-product="openProduct" />
     </Sidebar>
 
     <CustomNavDialog
@@ -199,7 +200,7 @@
         useVRCXUpdaterStore
     } from '../../stores';
     import { isEntryNotified as checkEntryNotified } from './navMenuUtils';
-    import { DASHBOARD_NAV_KEY_PREFIX, links } from '../../shared/constants';
+    import { DASHBOARD_NAV_KEY_PREFIX } from '../../shared/constants';
     import { openExternalLink } from '../../shared/utils';
 
     import NavMenuFolderItem from './NavMenuFolderItem.vue';
@@ -321,15 +322,16 @@
         logout();
     };
 
-    const openGithub = () => {
-        openExternalLink('https://freegg.top/dlcx-preview/#/product');
+    const openGithubRepo = () => {
+        openExternalLink('https://github.com/Freegg-top/VRCX_DLC');
     };
 
-    const handleSupportLink = (id) => {
-        const target = links[id];
-        if (target) {
-            openExternalLink(target);
-        }
+    const openWiki = () => {
+        openExternalLink('https://github.com/vrcx-team/VRCX/wiki');
+    };
+
+    const openProduct = () => {
+        openExternalLink('https://freegg.top/dlcx-preview/#/product');
     };
 
     const handleOpenCustomNavDialog = () => {

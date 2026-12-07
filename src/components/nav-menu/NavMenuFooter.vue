@@ -14,11 +14,14 @@
                             <span>{{ t('nav_menu.changelog') }}</span>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem @click="emit('open-github')">
-                            <span>{{ t('view.settings.general.general.repository_url') }}</span>
+                        <DropdownMenuItem @click="emit('open-github-repo')">
+                            <span>{{ t('nav_menu.github') }}</span>
                         </DropdownMenuItem>
-                        <DropdownMenuItem @click="emit('support-link', 'discord')">
-                            <span>{{ t('view.settings.general.general.support') }}</span>
+                        <DropdownMenuItem @click="emit('open-wiki')">
+                            <span>{{ t('nav_menu.wiki') }}</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem @click="emit('open-product')">
+                            <span>{{ t('nav_menu.product_page') }}</span>
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
@@ -43,12 +46,12 @@
                                 class="h-6 w-6 cursor-pointer"
                                 :src="vrcxLogo"
                                 alt="VRCX"
-                                @click="emit('open-github')" />
+                                @click="emit('open-product')" />
                             <div class="flex min-w-0 flex-col">
                                 <button
                                     type="button"
                                     class="text-left text-sm font-medium truncate flex items-center gap-1 cursor-pointer"
-                                    @click="emit('open-github')">
+                                    @click="emit('open-product')">
                                     VRCX
                                     <Heart class="text-primary fill-current stroke-none" />
                                 </button>
@@ -241,7 +244,6 @@
 
     const emit = defineEmits([
         'show-changelog',
-        'support-link',
         'toggle-theme',
         'show-vrcx-update-dialog',
         'settings-click',
@@ -251,7 +253,9 @@
         'open-custom-nav',
         'logout-click',
         'toggle-nav-collapse',
-        'open-github'
+        'open-github-repo',
+        'open-wiki',
+        'open-product'
     ]);
     const { t } = useI18n();
 
